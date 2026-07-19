@@ -11,6 +11,7 @@ import { collection, getDocs, doc, getDoc, setDoc, writeBatch } from 'firebase/f
 import { db, auth } from './firebase';
 import { seedDatabase } from './seed';
 import { Product, CartItem, Order, Coupon } from './types';
+import rightnowLogo from './assets/images/Logo.png';
 
 // Component imports
 import AuthModal from './components/AuthModal';
@@ -443,72 +444,20 @@ export default function App() {
 
       {/* 2. PRIMARY NAVIGATION BAR */}
       <header id="main-nav-header" className="sticky top-0 bg-white/95 dark:bg-neutral-950/95 backdrop-blur-md border-b border-neutral-100 dark:border-neutral-900 z-40 transition-all">
-        <div className="max-w-7xl mx-auto px-4 md:px-8 lg:max-w-none lg:mx-0 lg:px-12 h-22 flex items-center justify-between gap-2 md:gap-4 flex-nowrap">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 lg:max-w-none lg:mx-0 lg:px-12 h-20 flex items-center justify-between gap-4 flex-nowrap">
           
-          {/* Menu toggler (Mobile) */}
-          <button 
-            id="mobile-menu-toggle"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden text-neutral-700 dark:text-neutral-300 p-2 hover:bg-neutral-100 dark:hover:bg-neutral-900 rounded-lg shrink-0"
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-
-          {/* BRAND EMBLEM (MATCHES REFERENCE CREST) */}
-          <div 
-            onClick={() => { setShowAdminView(false); setActiveTab('HOME'); }}
-            className="flex items-center gap-2 md:gap-3 cursor-pointer text-left shrink-0"
-          >
-            {/* Crown Crest Circular Logo */}
-            <div className="relative w-9 h-9 md:w-11 md:h-11 rounded-full bg-amber-500/10 border border-amber-500 flex items-center justify-center shadow-xs">
-              <span className="font-serif-display text-xs md:text-sm font-black text-amber-600 dark:text-amber-500 leading-none">RN</span>
-              <div className="absolute -bottom-1 bg-amber-500 text-white font-black text-[5px] md:text-[6px] uppercase tracking-widest px-1 py-0.5 rounded-sm shadow-xs whitespace-nowrap">
-                EST. 2026
-              </div>
-            </div>
-            
-            <div className="flex flex-col">
-              <h1 
-                id="brand-emblem"
-                className="text-xs sm:text-sm md:text-xl font-black tracking-tight uppercase text-neutral-950 dark:text-white leading-none"
-              >
-                RIGHTNOW GARMENTS
-              </h1>
-              <span className="hidden sm:block text-[8px] md:text-[9px] uppercase font-bold text-neutral-400 tracking-wider mt-0.5">
-                MEN & WOMENS WEAR • TRICHY
-              </span>
-            </div>
-          </div>
-
-          {/* CENTRAL NAV LIST (Desktop) */}
-          <nav id="desktop-navbar" className="hidden lg:flex items-center gap-5 text-[11px] font-black uppercase tracking-widest text-neutral-700 dark:text-neutral-300 overflow-x-auto scrollbar-none max-w-[50vw] flex-nowrap shrink-0">
+          {/* LEFT: Menu toggler (Mobile) & Search box (Desktop) */}
+          <div className="flex-1 flex items-center justify-start gap-3">
             <button 
-              onClick={() => { setShowAdminView(false); setActiveTab('HOME'); }} 
-              className={`transition-colors py-2 border-b-2 shrink-0 ${activeTab === 'HOME' ? 'text-orange-500 border-orange-500' : 'border-transparent hover:text-orange-500'}`}
+              id="mobile-menu-toggle"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="lg:hidden text-neutral-700 dark:text-neutral-300 p-2 hover:bg-neutral-100 dark:hover:bg-neutral-900 rounded-lg shrink-0"
             >
-              Home
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
-            <button 
-              onClick={() => { setShowAdminView(false); setActiveTab('SHOP'); setSelectedCategory('All'); }} 
-              className={`transition-colors py-2 border-b-2 shrink-0 ${activeTab === 'SHOP' && selectedCategory === 'All' ? 'text-orange-500 border-orange-500' : 'border-transparent hover:text-orange-500'}`}
-            >
-              Shop
-            </button>
-            {uniqueCategories.map((cat) => (
-              <button 
-                key={cat}
-                onClick={() => { setShowAdminView(false); setActiveTab('SHOP'); setSelectedCategory(cat); setSelectedSubCategory('All'); }} 
-                className={`transition-colors py-2 border-b-2 shrink-0 ${activeTab === 'SHOP' && selectedCategory === cat ? 'text-orange-500 border-orange-500' : 'border-transparent hover:text-orange-500'}`}
-              >
-                {cat}
-              </button>
-            ))}
-          </nav>
 
-          {/* RIGHT CTA UTILITY BOX */}
-          <div className="flex items-center gap-1 sm:gap-2 md:gap-3 shrink-0">
             {/* Search input - redirects to shop tab */}
-            <div className="relative hidden xl:block w-40">
+            <div className="relative hidden lg:block w-full max-w-[200px] xl:max-w-[240px]">
               <span className="absolute inset-y-0 left-0 pl-2.5 flex items-center text-neutral-400">
                 <Search className="w-3.5 h-3.5" />
               </span>
@@ -526,9 +475,40 @@ export default function App() {
                 className="w-full pl-8 pr-3 py-1.5 border border-neutral-200 dark:border-neutral-800 rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-neutral-900 bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-white"
               />
             </div>
+          </div>
 
-            {/* Wishlist button removed */}
+          {/* CENTER: BRAND EMBLEM (Shop Name & Logo) */}
+          <div className="flex-none flex items-center justify-center">
+            <div 
+              onClick={() => { setShowAdminView(false); setActiveTab('HOME'); }}
+              className="flex items-center gap-2.5 md:gap-3 cursor-pointer text-center shrink-0"
+            >
+              {/* Logo Image */}
+              <div className="relative w-9 h-9 md:w-11 md:h-11 overflow-hidden rounded-lg bg-white border border-neutral-200/60 dark:border-neutral-800/60 flex items-center justify-center p-1 shadow-sm transition-all hover:scale-105">
+                <img 
+                  src={rightnowLogo} 
+                  alt="Rightnow Garments Logo" 
+                  className="w-full h-full object-contain"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+              
+              <div className="flex flex-col text-left">
+                <h1 
+                  id="brand-emblem"
+                  className="text-xs sm:text-sm md:text-lg lg:text-xl font-black tracking-tight uppercase text-neutral-950 dark:text-white leading-none"
+                >
+                  RIGHTNOW
+                </h1>
+                <span className="hidden xs:block text-[8px] md:text-[9px] uppercase font-bold text-neutral-400 tracking-wider mt-0.5">
+                  GARMENTS • TRICHY
+                </span>
+              </div>
+            </div>
+          </div>
 
+          {/* RIGHT: CTA UTILITY BOX */}
+          <div className="flex-1 flex items-center justify-end gap-1.5 sm:gap-2.5 md:gap-3 shrink-0">
             {/* Shopping bags cart (Now maps to CHECKOUT tab) */}
             <button
               id="nav-cart-btn"
@@ -579,7 +559,35 @@ export default function App() {
                 <span className="hidden md:inline">{showAdminView ? " Front" : " Panel"}</span>
               </button>
             )}
+          </div>
+        </div>
 
+        {/* Row 2: Categories Nav Bar (Like Snitch) */}
+        <div className="border-t border-neutral-100 dark:border-neutral-900 bg-white/95 dark:bg-neutral-950/95 backdrop-blur-md">
+          <div className="max-w-7xl mx-auto px-4 md:px-8 lg:max-w-none lg:mx-0 lg:px-12">
+            <nav className="flex items-center gap-4 sm:gap-6 md:justify-center overflow-x-auto scrollbar-none whitespace-nowrap py-3 text-[10px] md:text-[11px] font-black uppercase tracking-widest text-neutral-700 dark:text-neutral-300">
+              <button 
+                onClick={() => { setShowAdminView(false); setActiveTab('HOME'); }} 
+                className={`transition-colors py-1 border-b-2 shrink-0 ${activeTab === 'HOME' ? 'text-orange-500 border-orange-500' : 'border-transparent hover:text-orange-500'}`}
+              >
+                Discover
+              </button>
+              <button 
+                onClick={() => { setShowAdminView(false); setActiveTab('SHOP'); setSelectedCategory('All'); setSelectedSubCategory('All'); }} 
+                className={`transition-colors py-1 border-b-2 shrink-0 ${activeTab === 'SHOP' && selectedCategory === 'All' ? 'text-orange-500 border-orange-500' : 'border-transparent hover:text-orange-500'}`}
+              >
+                All Shop
+              </button>
+              {uniqueCategories.map((cat) => (
+                <button 
+                  key={cat}
+                  onClick={() => { setShowAdminView(false); setActiveTab('SHOP'); setSelectedCategory(cat); setSelectedSubCategory('All'); }} 
+                  className={`transition-colors py-1 border-b-2 shrink-0 ${activeTab === 'SHOP' && selectedCategory === cat ? 'text-orange-500 border-orange-500' : 'border-transparent hover:text-orange-500'}`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </nav>
           </div>
         </div>
 
